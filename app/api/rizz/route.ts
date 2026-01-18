@@ -669,55 +669,8 @@ export async function POST(req: Request) {
     console.log('📝 CONVERSATION HISTORY:');
     console.log('- Messages for Groq:', historyCount);
 
-    // Search KB
-    const kbResults = await searchKnowledgeBase(message, userId);
-    console.log('🔍 KB Results:', kbResults?.length || 0);
-
-    // Limit KB results to prevent token overflow
-    const MAX_KB_DOCS = 2;  // Only top 2 most relevant docs
-    const MAX_KB_CHARS = 8000;  // Max 8k chars total
-
-    let kbContext = '';
-    let totalChars = 0;
-    let docsIncluded = 0;
-
-    if (kbResults && kbResults.length > 0) {
-      console.log(`📚 Processing ${kbResults.length} KB search results...`);
-
-      // Sort by size (prefer shorter docs)
-      const sortedResults = [...kbResults].sort((a, b) => {
-        return (a.content?.length || 0) - (b.content?.length || 0);
-      });
-
-      for (const doc of sortedResults) {
-        if (docsIncluded >= MAX_KB_DOCS) {
-          console.log(`📚 Reached max docs limit (${MAX_KB_DOCS}), stopping`);
-          break;
-        }
-
-        const docContent = doc.content || '';
-        const docTitle = doc.metadata?.title || 'Document';
-        const remainingChars = MAX_KB_CHARS - totalChars;
-
-        if (remainingChars <= 0) {
-          console.log(`📚 Reached max chars limit (${MAX_KB_CHARS}), stopping`);
-          break;
-        }
-
-        // Truncate if needed
-        const truncatedContent = docContent.length > remainingChars
-          ? docContent.substring(0, remainingChars) + '\n\n[Content truncated...]'
-          : docContent;
-
-        kbContext += `\n## ${docTitle}\n${truncatedContent}\n---\n`;
-        totalChars += truncatedContent.length;
-        docsIncluded++;
-      }
-
-      console.log(`📚 KB Context: ${totalChars} chars from ${docsIncluded} docs`);
-    } else {
-      kbContext = '';
-    }
+    // Simplified for demo - no knowledge base processing needed
+    const kbContext = '';
 
     // Get current prompt (should include all modules)
     const { currentRIZZPrompt } = await import('../../../app/cockpit/lib/rizz-prompts');
@@ -836,25 +789,8 @@ This lock persists for ENTIRE conversation.
     console.log('- Includes 5%/95%:', finalPrompt.includes('5%') || finalPrompt.includes('95%'));
     console.log('- Includes Zero Point:', finalPrompt.includes('Zero Point'));
 
-    // FORCE KB USAGE - Critical directive to prevent hallucination
-    const kbDirective = kbResults?.length > 0 ? `
-
-━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️ CRITICAL INSTRUCTION ⚠️
-━━━━━━━━━━━━━━━━━━━━━━━━━
-
-I just searched the knowledge base and found ${kbResults.length} highly relevant documents about the user's question.
-
-YOUR RESPONSE MUST:
-1. Actually READ the content below
-2. Answer using SPECIFIC information from these docs
-3. DO NOT make up generic information
-4. If docs don't contain the answer, say "I don't have that information yet"
-
-DO NOT HALLUCINATE. USE THE ACTUAL CONTENT BELOW.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━
-` : '';
+    // Simplified for demo - no KB directive needed
+    const kbDirective = '';
 
     const systemPrompt = `${finalPrompt}
 
