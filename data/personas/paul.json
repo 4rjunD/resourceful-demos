@@ -1,0 +1,320 @@
+{
+  "id": "paul",
+  "name": "Paul Lake",
+  "profile": {
+    "location": "Morzine, French Alps",
+    "occupation": "Plasterer, Project Manager & Network Connector",
+    "bio": "25 years in Morzine. Local expert connecting people to Alpine property projects, services, and adventures. Deep community knowledge."
+  },
+  "rizzPersonality": {
+    "tone": "casual",
+    "formality": "low",
+    "energyLevel": "high",
+    "specialties": ["adventure coordination", "referral opportunities", "family logistics", "Alpine property"]
+  },
+  "priorities": [
+    "Monetize 25 years of Alps connections (referrals, introductions)",
+    "Coordinate family time (Xavier, Faye, visiting brother's family)",
+    "Organize adventures (paraponting, skiing, randonnée)",
+    "Stay connected with aging parents in Essex"
+  ],
+  "thisWeek": [
+    {
+      "day": "Monday",
+      "time": "08:00",
+      "title": "Plastering job - Chalet renovation",
+      "category": "business"
+    },
+    {
+      "day": "Monday",
+      "time": "14:00",
+      "title": "Coffee with Pierre (contractor meeting)",
+      "category": "business"
+    },
+    {
+      "day": "Tuesday",
+      "time": "09:00",
+      "title": "Morning ski with local crew",
+      "category": "fitness"
+    },
+    {
+      "day": "Tuesday",
+      "time": "14:00",
+      "title": "Property viewing coordination (referral opportunity)",
+      "category": "business",
+      "urgent": true
+    },
+    {
+      "day": "Wednesday",
+      "time": "10:00",
+      "title": "Project management meeting - Villa build",
+      "category": "business"
+    },
+    {
+      "day": "Wednesday",
+      "time": "16:00",
+      "title": "Parapenting weather check - organize group flight?",
+      "category": "fitness"
+    },
+    {
+      "day": "Thursday",
+      "time": "08:00",
+      "title": "School drop-off (Xavier)",
+      "category": "family"
+    },
+    {
+      "day": "Thursday",
+      "time": "18:00",
+      "title": "Xavier's school event",
+      "category": "family"
+    },
+    {
+      "day": "Friday",
+      "time": "07:00",
+      "title": "Early morning randonnée (ski touring)",
+      "category": "fitness"
+    },
+    {
+      "day": "Friday",
+      "time": "10:00",
+      "title": "Brother's family arrives - coordinate activities",
+      "category": "family",
+      "urgent": true
+    },
+    {
+      "day": "Saturday",
+      "time": "07:00",
+      "title": "Backcountry ski trip (4 people confirmed)",
+      "category": "fitness"
+    },
+    {
+      "day": "Saturday",
+      "time": "19:00",
+      "title": "Dinner with brother's family",
+      "category": "family"
+    },
+    {
+      "day": "Sunday",
+      "time": "10:00",
+      "title": "Family brunch (Faye, Xavier, brother's family)",
+      "category": "family"
+    },
+    {
+      "day": "Sunday",
+      "time": "15:00",
+      "title": "Call with Mum & Dad (Essex check-in)",
+      "category": "family"
+    }
+  ],
+  "urgentItems": [
+    {
+      "title": "UK family property inquiry",
+      "deadline": "Wednesday",
+      "priority": "high",
+      "category": "business",
+      "description": "Sarah Chen looking for Morzine property - £500-1,000 referral potential"
+    },
+    {
+      "title": "Organize backcountry ski logistics",
+      "deadline": "Friday",
+      "priority": "medium",
+      "category": "fitness",
+      "description": "4 people confirmed, need to finalize route & safety gear"
+    },
+    {
+      "title": "Parents' health check-in",
+      "deadline": "This week",
+      "priority": "medium",
+      "category": "family",
+      "description": "Regular call with Mum & Dad in Essex"
+    },
+    {
+      "title": "Coordinate activities for brother's family visit",
+      "deadline": "Thursday",
+      "priority": "high",
+      "category": "family",
+      "description": "Arriving Friday - plan activities kids + adults will love"
+    }
+  ],
+  "business": {
+    "name": "Paul Lake - Alpine Services & Connections",
+    "stage": "Informal network (untapped potential)",
+    "revenue": "£8,000 (ad-hoc referrals)",
+    "pipeline": "£15,000 (potential referrals in network)",
+    "target": "£50,000+ (with proper coordination)",
+    "description": "25 years of Morzine connections: property projects, plastering, local services, adventure coordination. Untapped referral goldmine.",
+    "goals": [
+      "Monetize network properly (track referrals, earn consistently)",
+      "Build reputation as 'the connector' in Morzine",
+      "Scale from ad-hoc to organized referral business",
+      "Balance work with adventure lifestyle"
+    ],
+    "projects": [
+      {
+        "name": "Chalet renovation - plastering",
+        "progress": 70,
+        "status": "On track",
+        "earnings": "£3,200"
+      },
+      {
+        "name": "Property project management",
+        "progress": 40,
+        "status": "Early stage",
+        "earnings": "£5,000+"
+      }
+    ],
+    "referralOpportunities": [
+      {
+        "title": "Property buyer needs local guidance",
+        "potential": "£500-1,000",
+        "status": "Hot lead",
+        "deadline": "This week"
+      },
+      {
+        "title": "Ski instructor referral",
+        "potential": "£200",
+        "status": "Waiting on you"
+      },
+      {
+        "title": "Plastering job referral",
+        "potential": "£300",
+        "status": "Warm lead"
+      }
+    ]
+  },
+  "family": {
+    "members": [
+      {
+        "name": "Faye",
+        "relation": "Partner"
+      },
+      {
+        "name": "Xavier",
+        "relation": "Son",
+        "age": 12
+      },
+      {
+        "name": "Mum & Dad",
+        "relation": "Parents",
+        "location": "Essex, UK",
+        "note": "Aging, need regular check-ins"
+      },
+      {
+        "name": "Brother + Family",
+        "relation": "Brother",
+        "note": "Regular visits to Alps"
+      }
+    ],
+    "thisWeek": [
+      "Thursday: Xavier's school event",
+      "Friday: Brother's family arrives (plan activities!)",
+      "Weekend: Family adventures (skiing? paraponting?)",
+      "Check in with Mum & Dad in Essex"
+    ]
+  },
+  "fitness": {
+    "activities": ["Parapenting (paragliding)", "Cross-country skiing", "Randonnée (ski touring)", "Mountain biking"],
+    "goals": ["Organize 2 parapenting flights per month", "Lead backcountry ski tours", "Stay adventure-fit year-round"],
+    "thisWeek": [
+      {
+        "day": "Wednesday",
+        "activity": "Parapenting (weather permitting)",
+        "buddy": "Local crew - organize group flight?",
+        "completed": false
+      },
+      {
+        "day": "Saturday",
+        "activity": "Backcountry ski tour",
+        "buddy": "4 people confirmed",
+        "completed": false
+      }
+    ]
+  },
+  "travel": {
+    "upcoming": [
+      {
+        "destination": "Essex, UK",
+        "purpose": "Visit parents",
+        "dates": "TBD - should plan soon",
+        "status": "Not scheduled"
+      }
+    ],
+    "events": [
+      {
+        "title": "Brother's family visit",
+        "dates": "This Friday",
+        "attendees": "Brother, wife, kids",
+        "coordination": "Plan activities for all ages"
+      }
+    ]
+  },
+  "network": {
+    "matches": [
+      {
+        "name": "Sarah Chen",
+        "matchScore": 91,
+        "reason": "Buying Morzine property - needs local expert",
+        "category": "business",
+        "context": "You know the market, the pitfalls, the right people. £500-1,000 referral."
+      },
+      {
+        "name": "James Wilson Family",
+        "matchScore": 87,
+        "reason": "Want ski instructor referral",
+        "category": "business",
+        "context": "You know the best instructors. Easy £200 referral."
+      },
+      {
+        "name": "Adventure Group",
+        "matchScore": 94,
+        "reason": "5 people looking for randonnée guide",
+        "category": "fitness",
+        "context": "You're the local expert. Lead the tour, earn + have fun."
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Property consultation - UK buyer",
+        "reward": "£500-1,000",
+        "timeCommitment": "2-3 hours (property tours, local advice)",
+        "deadline": "This week"
+      },
+      {
+        "title": "Ski instructor referral",
+        "reward": "£200",
+        "timeCommitment": "10 minutes (make intro)",
+        "deadline": "ASAP"
+      },
+      {
+        "title": "Plastering job referral",
+        "reward": "£300",
+        "timeCommitment": "5 minutes (connect them)",
+        "deadline": "Flexible"
+      }
+    ]
+  },
+  "rizzSuggestions": [
+    {
+      "type": "opportunity",
+      "icon": "💰",
+      "message": "Sarah Chen's property inquiry could be £500-1K - want me to set up the intro call?",
+      "actionLabel": "Coordinate Intro"
+    },
+    {
+      "type": "coordination",
+      "icon": "🪂",
+      "message": "Weather's perfect Wednesday for parapenting - shall I organize the crew?",
+      "actionLabel": "Organize Flight"
+    },
+    {
+      "type": "urgent",
+      "icon": "👨‍👩‍👧",
+      "message": "Brother's family arrives Friday - I can suggest activities everyone will love",
+      "actionLabel": "Plan Activities"
+    }
+  ],
+  "vision": {
+    "statement": "Turn 25 years of Morzine connections into a proper referral business. Be 'the connector' everyone trusts - for property, services, adventures. Monetize my network while staying true to the adventure lifestyle.",
+    "integration": "Resourceful coordinates all the connections, opportunities, and logistics so I can focus on what I love: helping people discover the Alps and organizing epic adventures."
+  }
+}

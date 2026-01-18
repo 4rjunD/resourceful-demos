@@ -1,0 +1,242 @@
+{
+  "id": "alison",
+  "name": "Alison Skidmore",
+  "profile": {
+    "age": 43,
+    "location": "Belbroughton, Malvern, UK",
+    "occupation": "Founder, Strategic Adjustment Systems",
+    "bio": "Inventor scaling multi-vertical strap adjustment technology across fashion, medical, and industrial sectors."
+  },
+  "rizzPersonality": {
+    "tone": "professional-warm",
+    "formality": "medium",
+    "energyLevel": "high",
+    "specialties": ["business scaling", "family logistics", "fitness coordination"]
+  },
+  "priorities": [
+    "Scale Strategic Adjustment Systems to 8 figures",
+    "Coordinate family logistics (Harriet 13, Felicity 11)",
+    "Maintain fitness routine while scaling business"
+  ],
+  "thisWeek": [
+    {
+      "day": "Monday",
+      "time": "08:00",
+      "title": "School run (Harriet & Felicity)",
+      "category": "family"
+    },
+    {
+      "day": "Monday",
+      "time": "14:00",
+      "title": "Accelerator demo call",
+      "category": "business",
+      "urgent": true
+    },
+    {
+      "day": "Wednesday",
+      "time": "18:00",
+      "title": "Spin class with Sarah",
+      "category": "fitness"
+    },
+    {
+      "day": "Thursday",
+      "time": "10:00",
+      "title": "Business strategy session",
+      "category": "business"
+    },
+    {
+      "day": "Friday",
+      "time": "07:00",
+      "title": "Morning run (Sarah + Emma)",
+      "category": "fitness"
+    }
+  ],
+  "urgentItems": [
+    {
+      "title": "Marbella villa decision",
+      "deadline": "Thursday",
+      "priority": "high",
+      "category": "travel",
+      "description": "Multi-family Easter trip - need to book villa"
+    },
+    {
+      "title": "Review business partnerships",
+      "deadline": "This week",
+      "priority": "high",
+      "category": "business",
+      "description": "Emma Richards (94% match) and James Wilson (88% match) waiting"
+    },
+    {
+      "title": "Schedule parent-teacher meeting",
+      "deadline": "Friday",
+      "priority": "medium",
+      "category": "family",
+      "description": "Harriet's mid-term review"
+    },
+    {
+      "title": "User testing opportunity",
+      "deadline": "Tomorrow",
+      "priority": "high",
+      "category": "business",
+      "description": "£50 for 30 minutes"
+    }
+  ],
+  "business": {
+    "name": "Strategic Adjustment Systems",
+    "stage": "Pre-launch",
+    "revenue": "£0",
+    "pipeline": "£45,000",
+    "target": "£120,000 in 12 months",
+    "description": "Multi-vertical strap adjustment technology (fashion, medical, industrial)",
+    "goals": [
+      "Launch MVP in fashion sector",
+      "Secure 8 pilot clients",
+      "Raise £250K seed round"
+    ],
+    "projects": [
+      {
+        "name": "Fashion sector MVP",
+        "progress": 65,
+        "status": "On track"
+      },
+      {
+        "name": "Medical applications research",
+        "progress": 30,
+        "status": "Early stage"
+      },
+      {
+        "name": "First client demo",
+        "progress": 100,
+        "status": "Scheduled Mon 2pm"
+      },
+      {
+        "name": "Luke's horsebox integration",
+        "progress": 40,
+        "status": "Planning"
+      }
+    ]
+  },
+  "family": {
+    "members": [
+      {
+        "name": "Luke",
+        "relation": "Husband",
+        "age": 45,
+        "occupation": "Horsebox entrepreneur"
+      },
+      {
+        "name": "Harriet",
+        "relation": "Daughter",
+        "age": 13,
+        "school": "Private school"
+      },
+      {
+        "name": "Felicity",
+        "relation": "Daughter",
+        "age": 11,
+        "school": "Private school"
+      }
+    ],
+    "thisWeek": [
+      "Monday: School runs",
+      "Wednesday: Harriet's netball practice",
+      "Friday: Parent-teacher meeting",
+      "Weekend: Family bike ride"
+    ]
+  },
+  "fitness": {
+    "activities": ["Running", "Spin class", "HIIT", "Cycling"],
+    "goals": ["Run 5K in under 28 minutes", "Attend 3 spin classes per week"],
+    "thisWeek": [
+      {
+        "day": "Monday",
+        "activity": "Home gym HIIT",
+        "completed": true
+      },
+      {
+        "day": "Wednesday",
+        "activity": "Spin class",
+        "buddy": "Sarah",
+        "completed": false
+      },
+      {
+        "day": "Friday",
+        "activity": "Morning run 4K",
+        "buddy": "Sarah + Emma",
+        "completed": false
+      },
+      {
+        "day": "Saturday",
+        "activity": "Family bike ride",
+        "completed": false
+      }
+    ]
+  },
+  "travel": {
+    "activeTrips": [
+      {
+        "name": "Marbella Easter 2026",
+        "dates": "March 31 - April 13",
+        "families": "Yours (4), Phil's (3), Parents (2)",
+        "budget": "£2,800-3,200 split between families",
+        "flights": "Best prices expire Jan 20",
+        "urgent": true
+      }
+    ]
+  },
+  "network": {
+    "matches": [
+      {
+        "name": "Emma Richards",
+        "matchScore": 94,
+        "reason": "Equestrian partnership opportunity",
+        "category": "business",
+        "context": "Your strap tech + her equestrian brand"
+      },
+      {
+        "name": "James Wilson",
+        "matchScore": 88,
+        "reason": "Distribution synergy",
+        "category": "business"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "User testing - fashion app",
+        "reward": "£50",
+        "timeCommitment": "30 minutes",
+        "deadline": "Tomorrow"
+      },
+      {
+        "title": "Research interview - entrepreneur study",
+        "reward": "£100",
+        "timeCommitment": "45 minutes",
+        "deadline": "This week"
+      }
+    ]
+  },
+  "rizzSuggestions": [
+    {
+      "type": "opportunity",
+      "icon": "✈️",
+      "message": "Book Marbella flights NOW - prices up £40 since Monday",
+      "actionLabel": "See Flights"
+    },
+    {
+      "type": "coordination",
+      "icon": "🏃",
+      "message": "Emma confirmed Friday run - adjust to 4K so she can keep up",
+      "actionLabel": "Update Plan"
+    },
+    {
+      "type": "opportunity",
+      "icon": "💰",
+      "message": "That user testing pays £50 for 30 min - perfect lunch break money",
+      "actionLabel": "Accept Testing"
+    }
+  ],
+  "vision": {
+    "statement": "Build a thriving business that supports the lifestyle I want. Create systems and solutions that help parents like me balance family, fitness, and entrepreneurship. Scale strategically while maintaining the work-life harmony I've built.",
+    "integration": "Resourceful helps me coordinate everything - business development, family logistics, fitness planning, and strategic partnerships - so I can focus on what matters most."
+  }
+}
