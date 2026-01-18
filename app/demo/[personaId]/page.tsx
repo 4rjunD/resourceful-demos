@@ -171,7 +171,7 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
       const errorMessage: ChatMessage = {
         id: `error-${Date.now()}`,
         role: 'assistant',
-        content: 'Sorry, I encountered an error. Please make sure the Resourceful Cockpit is running on port 3000.',
+        content: 'Sorry, I had trouble processing that. Can you try again?',
         timestamp: new Date()
       };
       setMessages(prev => [...prev, errorMessage]);
