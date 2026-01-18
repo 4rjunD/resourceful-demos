@@ -6,9 +6,9 @@ import { createClient } from "@supabase/supabase-js";
 import OpenAI from "openai";
 import fs from 'fs';
 import path from 'path';
-import { searchKnowledgeBase } from '../../../../lib/database-helpers';
-import { buildSystemPrompt, PromptContext, detectMode, IDENTITY_CORE, CONVERSATION_INTELLIGENCE, KB_NAVIGATION, CO_CREATION_CONSCIOUSNESS } from '../../../../lib/gummie/promptModules';
-import { callGeminiWithVision } from '../../../../lib/gemini';
+import { searchKnowledgeBase } from '../../../lib/database-helpers';
+import { buildSystemPrompt, PromptContext, detectMode, IDENTITY_CORE, CONVERSATION_INTELLIGENCE, KB_NAVIGATION, CO_CREATION_CONSCIOUSNESS } from '../../../lib/gummie/promptModules';
+import { callGeminiWithVision } from '../../../lib/gemini';
 
 // MODULAR KNOWLEDGE BASE LOADER
 function loadKnowledgeBase(userId: string, pathname?: string): string {
@@ -720,7 +720,7 @@ export async function POST(req: Request) {
     }
 
     // Get current prompt (should include all modules)
-    const { currentRIZZPrompt } = await import('../../../../app/cockpit/lib/rizz-prompts');
+    const { currentRIZZPrompt } = await import('../../../app/cockpit/lib/rizz-prompts');
 
     // LOAD USER-SPECIFIC KNOWLEDGE BASE
     const pathname = req.headers.get('referer') || ''; // Get the pathname from the request
@@ -947,10 +947,8 @@ Nick just sent you a video. Watch it and respond AS HIS CO-FOUNDER:`;
 
         response = await callGeminiWithVision(
           enhancedMessage,
-          image?.data,
-          image?.mimeType,
-          video?.data,
-          video?.mimeType
+          image?.data || video?.data,
+          { mimeType: image?.mimeType || video?.mimeType }
         );
         modelUsed = 'vertex-ai-vision';
         console.log('✅ Vertex AI response received');
@@ -1042,6 +1040,7 @@ What section would you like to explore?`;
             console.log('⚠️ All AI services failed, using demo response...');
 
             // DEMO FALLBACK RESPONSE
+            const isAlison = personaName.toLowerCase().includes('alison');
             if (isAlison) {
               response = `Alison, I'm your AI coordinator running in demo mode. The Resourceful OS cockpit is working perfectly!
 
@@ -1143,11 +1142,7 @@ AI services will be restored soon. Feel free to explore all the features!`;
       saved: !gummieMessageError,
       mode: mode,
       modelUsed: modelUsed,
-      sources: kbResults?.map(r => ({
-        name: r.source_name,
-        type: r.source_type,
-        doc_type: r.metadata?.doc_type
-      })) || [],
+      sources: [],
       historyCount: safeConversationHistory.length
     });
 
