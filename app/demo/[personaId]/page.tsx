@@ -3,14 +3,14 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { PersonaData } from '../../../data/schemas/persona.schema';
-import { ChatMessage, RizzChatRequest, RizzChatResponse } from '../../../lib/persona-system/types';
 import Business from '../../../components/sections/Business';
 import Family from '../../../components/sections/Family';
 import Fitness from '../../../components/sections/Fitness';
 import Travel from '../../../components/sections/Travel';
 import Network from '../../../components/sections/Network';
 import Vision from '../../../components/sections/Vision';
-import CoPilot from '../../../components/sections/CoPilot';
+import RizzCoPilot from '../../../components/RizzCoPilot';
+import { ConversationProvider } from '../../../lib/ConversationContext';
 
 
 type ActiveSection = 'overview' | 'business' | 'family' | 'fitness' | 'travel' | 'network' | 'copilot';
@@ -20,10 +20,6 @@ export default function PersonaDemoPage() {
   const personaId = params.personaId as string;
 
   const [persona, setPersona] = useState<PersonaData | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [inputMessage, setInputMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [conversationId, setConversationId] = useState<string | null>(null);
   const [isLoadingPersona, setIsLoadingPersona] = useState(true);
   const [activeSection, setActiveSection] = useState<ActiveSection>('overview');
 
@@ -69,20 +65,7 @@ export default function PersonaDemoPage() {
             setPersonaKnowledge(personaData.knowledge || '');
           }
 
-          // Initialize with Rizz welcome message
-          const welcomeMessage: ChatMessage = {
-            id: 'welcome',
-            role: 'assistant',
-            content: `Hi ${personaData.name}! I'm your AI coordinator. I can help you with:
-→ Coordinating your week (family, business, fitness)
-→ Business strategy and networking
-→ Finding partnerships and opportunities
-→ Managing your schedule efficiently
 
-What would you like help with today?`,
-            timestamp: new Date()
-          };
-          setMessages([welcomeMessage]);
         } else {
           const errorText = await response.text();
           console.error('Failed to load persona:', response.status, errorText);
@@ -99,123 +82,7 @@ What would you like help with today?`,
     loadPersonaData();
   }, [personaId]);
 
-  const sendMessage = async () => {
-    if (!inputMessage.trim() || !persona) return;
 
-    const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
-      role: 'user',
-      content: inputMessage,
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInputMessage('');
-    setIsLoading(true);
-
-    try {
-      // Load knowledge bases dynamically via API
-      const [sharedResponse, personaResponse] = await Promise.all([
-        fetch('/api/knowledge/shared'),
-        fetch(`/api/knowledge/persona/${personaId}`)
-      ]);
-
-      const sharedKnowledge = sharedResponse.ok ? (await sharedResponse.json()).knowledge : '';
-      const personaKnowledge = personaResponse.ok ? (await personaResponse.json()).knowledge : '';
-
-      const requestBody = {
-        message: inputMessage,
-        userId: persona.id,
-        conversationId: conversationId || undefined,
-        context: {
-          personaId: persona.id,
-          personaName: persona.name,
-          personaData: persona,
-          sharedKnowledge,
-          personaKnowledge,
-          rizzContext: `YOU ARE SPEAKING TO: ${persona.name} (ID: ${persona.id})
-NEVER call them by any other name. Use "${persona.name}" or "you" ONLY.
-Their life: ${JSON.stringify(persona.profile)}
-Their priorities: ${JSON.stringify(persona.priorities)}
-Their personality: ${JSON.stringify(persona.rizzPersonality)}
-
-RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with question.`
-        }
-      };
-
-      const response = await fetch('/api/rizz', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestBody),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const rizzResponse: RizzChatResponse = await response.json();
-
-      const assistantMessage: ChatMessage = {
-        id: `assistant-${Date.now()}`,
-        role: 'assistant',
-        content: rizzResponse.response,
-        timestamp: new Date()
-      };
-
-      setMessages(prev => [...prev, assistantMessage]);
-      setConversationId(rizzResponse.conversationId);
-    } catch (error) {
-      console.error('Failed to send message:', error);
-      const errorMessage: ChatMessage = {
-        id: `error-${Date.now()}`,
-        role: 'assistant',
-        content: 'Sorry, I had trouble processing that. Can you try again?',
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
-    }
-  };
-
-  const exportConversation = () => {
-    if (!persona || messages.length <= 1) return;
-
-    const conversationData = {
-      persona: {
-        name: persona.name,
-        role: persona.profile.occupation,
-        business: persona.business,
-        location: persona.profile.location
-      },
-      conversation: messages.map(msg => ({
-        role: msg.role,
-        content: msg.content,
-        timestamp: msg.timestamp.toISOString()
-      })),
-      exportedAt: new Date().toISOString(),
-      conversationId: conversationId
-    };
-
-    const dataStr = JSON.stringify(conversationData, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-
-    const exportFileDefaultName = `${persona.name.toLowerCase()}-conversation-${new Date().toISOString().split('T')[0]}.json`;
-
-    const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
-    linkElement.click();
-  };
 
   if (isLoadingPersona) {
     return (
@@ -240,7 +107,8 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <ConversationProvider>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-blue-200">
         <div className="max-w-7xl mx-auto px-6 py-4">
@@ -278,7 +146,7 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
                   { id: 'fitness', label: 'Fitness', icon: '🏃‍♀️' },
                   { id: 'travel', label: 'Travel', icon: '✈️' },
                   { id: 'network', label: 'Network', icon: '🤝' },
-                  { id: 'copilot', label: 'Co-Pilot', icon: '🤖', featured: true }
+                  { id: 'copilot', label: 'Rizz Co-Pilot', icon: '🤖', featured: true }
                 ].map((section) => (
                   <button
                     key={section.id}
@@ -303,13 +171,14 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
               </nav>
             </div>
 
-            {/* Co-Pilot Component - 85% (FULL WIDTH, NO RIZZ PANEL!) */}
+            {/* Rizz Co-Pilot Component - 85% (FULL WIDTH, NO RIZZ PANEL!) */}
             <div className="w-[85%]">
-              <CoPilot
+              <RizzCoPilot
                 persona={persona}
                 rizzContext={rizzContext}
                 sharedKnowledge={sharedKnowledge}
                 personaKnowledge={personaKnowledge}
+                mode="main"
               />
             </div>
           </div>
@@ -328,7 +197,7 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
                     { id: 'fitness', label: 'Fitness', icon: '🏃‍♀️' },
                     { id: 'travel', label: 'Travel', icon: '✈️' },
                     { id: 'network', label: 'Network', icon: '🤝' },
-                    { id: 'copilot', label: 'Co-Pilot', icon: '🤖', featured: true }
+                    { id: 'copilot', label: 'Rizz Co-Pilot', icon: '🤖', featured: true }
                   ].map((section) => (
                     <button
                       key={section.id}
@@ -574,116 +443,20 @@ RESPONSE STYLE: 2-4 sentences MAX, conversational like texting, end with questio
               {activeSection === 'network' && <Network persona={persona} />}
             </div>
 
-            {/* Rizz Chat Panel - 30% width */}
+            {/* Rizz Co-Pilot Panel - 30% width */}
             <div className="col-span-3">
-              <div className="bg-white rounded-lg shadow-sm h-full flex flex-col">
-                {/* Header */}
-                <div className="p-4 border-b border-gray-200">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-sm">R</span>
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">Chat with Rizz</h3>
-                      <div className="flex items-center space-x-1">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-sm text-gray-600">Online</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Messages Area */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                  {messages.map((message) => (
-                    <div
-                      key={message.id}
-                      className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                      <div
-                        className={`max-w-md px-4 py-3 rounded-2xl ${
-                          message.role === 'user'
-                            ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-br-md'
-                            : 'bg-gray-100 text-gray-900 rounded-bl-md'
-                        }`}
-                      >
-                        <div className="flex items-center space-x-2 mb-1">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                            message.role === 'user'
-                              ? 'bg-blue-800 text-white'
-                              : 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                          }`}>
-                            {message.role === 'user' ? 'A' : 'R'}
-                          </div>
-                          <span className={`text-xs font-medium ${
-                            message.role === 'user' ? 'text-blue-100' : 'text-gray-600'
-                          }`}>
-                            {message.role === 'user' ? persona.name : 'Rizz'}
-                          </span>
-                        </div>
-                        <p className={`text-sm leading-relaxed ${
-                          message.role === 'user' ? 'text-white' : 'text-gray-900'
-                        }`}>
-                          {message.content}
-                        </p>
-                        <p className={`text-xs mt-2 ${
-                          message.role === 'user' ? 'text-blue-200' : 'text-gray-500'
-                        }`}>
-                          {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                  {isLoading && (
-                    <div className="flex justify-start">
-                      <div className="bg-gray-100 px-4 py-3 rounded-2xl rounded-bl-md max-w-md">
-                        <div className="flex items-center space-x-2 mb-1">
-                          <div className="w-6 h-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-xs font-bold text-white">
-                            R
-                          </div>
-                          <span className="text-xs font-medium text-gray-600">Rizz</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <div className="animate-pulse flex space-x-1">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
-                            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                          </div>
-                          <span className="text-sm text-gray-600">Rizz is thinking...</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Input Area */}
-                <div className="border-t border-gray-200 p-4 bg-gray-50">
-                  <div className="flex space-x-3">
-                    <input
-                      type="text"
-                      value={inputMessage}
-                      onChange={(e) => setInputMessage(e.target.value)}
-                      onKeyPress={handleKeyPress}
-                      placeholder="Ask Rizz anything..."
-                      className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-                      disabled={isLoading}
-                    />
-                    <button
-                      onClick={sendMessage}
-                      disabled={isLoading || !inputMessage.trim()}
-                      className="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-full hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <RizzCoPilot
+                persona={persona}
+                rizzContext={rizzContext}
+                sharedKnowledge={sharedKnowledge}
+                personaKnowledge={personaKnowledge}
+                mode="sidebar"
+              />
             </div>
           </div>
         )}
       </div>
     </div>
+    </ConversationProvider>
   );
 }

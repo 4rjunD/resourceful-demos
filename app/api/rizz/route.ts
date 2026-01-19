@@ -647,25 +647,37 @@ export async function POST(req: Request) {
     console.log('Conversation ID:', conversationId);
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━');
 
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
-
-    // LOAD CONVERSATION HISTORY - Query individual message rows for this conversation
-    const { data: conversationHistory, error: conversationError } = await supabase
-      .from('rizz_conversations')
-      .select('role, content')
-      .eq('conversation_id', conversationId)
-      .order('created_at', { ascending: true });
-
-    if (conversationError) {
-      console.error('❌ Conversation history query error:', conversationError);
-      // Continue with empty history - not a fatal error
+    // Handle missing Supabase credentials gracefully
+    let supabase = null;
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY
+      );
+    } else {
+      console.warn('⚠️ Supabase credentials missing - conversation history will not be saved');
     }
 
-    const safeConversationHistory = conversationHistory || [];
-    const historyCount = safeConversationHistory.length;
+    // LOAD CONVERSATION HISTORY - Query individual message rows for this conversation
+    let safeConversationHistory: any[] = [];
+    let historyCount = 0;
+
+    if (supabase) {
+      const { data: conversationHistory, error: conversationError } = await supabase
+        .from('rizz_conversations')
+        .select('role, content')
+        .eq('conversation_id', conversationId)
+        .order('created_at', { ascending: true });
+
+      if (conversationError) {
+        console.error('❌ Conversation history query error:', conversationError);
+        // Continue with empty history - not a fatal error
+      } else {
+        safeConversationHistory = conversationHistory || [];
+        historyCount = safeConversationHistory.length;
+      }
+    }
+
     console.log('📝 CONVERSATION HISTORY:');
     console.log('- Messages for Groq:', historyCount);
 
@@ -975,8 +987,10 @@ What section would you like to explore?`;
           } catch (claudeError: any) {
             console.log('⚠️ All AI services failed, using demo response...');
 
-            // DEMO FALLBACK RESPONSE
+            // DEMO FALLBACK RESPONSE - Dynamically personalized for each persona
             const isAlison = personaName.toLowerCase().includes('alison');
+            const isPaul = personaName.toLowerCase().includes('paul');
+
             if (isAlison) {
               response = `Alison, I'm your AI coordinator running in demo mode. The Resourceful OS cockpit is working perfectly!
 
@@ -987,20 +1001,43 @@ You can see the complete interface with:
 • Family coordination tools
 • Rizz AI integration (currently in demo mode)
 
-All UI features are functional. The AI chat will be restored when API services are available again.
+While AI services are temporarily unavailable, you can explore all the UI features and see how the system works. The full AI capabilities will be restored soon!
 
-What would you like to explore in the cockpit?`;
+What section would you like to explore?`;
+            } else if (isPaul) {
+              response = `Paul! Your AI coordinator here in Morzine. The Resourceful cockpit is working perfectly in demo mode.
+
+I can see your 25 years of Alpine connections - that £15K potential pipeline is looking good! Your week's packed:
+• Tuesday plastering job coordination
+• Wednesday paraponting weather check with the crew
+• Friday brother's family visit (need activity coordination!)
+• Saturday backcountry ski trip with 4 people waiting
+
+The full AI chat will be back soon, but you can explore all the features:
+• Your business pipeline and referral opportunities
+• Family coordination (Xavier's school event Thursday)
+• Fitness adventures (paraponting, skiing, randonnée)
+• Network matching (Sarah Chen at 91% for Morzine property!)
+
+What's on your mind today - business, family, or hitting the slopes?`;
             } else {
-              response = `Hey! I'm running in demo mode right now, but you can see the full Resourceful OS interface working perfectly.
+              // Dynamic response for any persona using their actual data
+              const personaBusiness = personaData?.business?.name || 'your business';
+              const personaLocation = personaData?.profile?.location || 'your location';
+              const personaThisWeek = personaData?.thisWeek?.length || 0;
+              const personaUrgent = personaData?.urgentItems?.length || 0;
 
-The cockpit includes:
-• Complete coordination dashboard
-• Network matching system
-• Help Wanted community feed
-• Rizz AI chat integration
-• All UI components functional
+              response = `${personaName}, I'm your AI coordinator running in demo mode. The Resourceful OS cockpit is working perfectly!
 
-AI services will be restored soon. Feel free to explore all the features!`;
+You can see the complete interface with all your coordination tools. The system has full context on:
+• ${personaBusiness} operations
+• Your life in ${personaLocation}
+• ${personaThisWeek} items scheduled this week
+• ${personaUrgent} urgent priorities
+
+While AI services are temporarily unavailable, you can explore all the UI features and see how the system works. The full AI capabilities will be restored soon!
+
+What would you like to coordinate today?`;
             }
 
             modelUsed = 'demo-fallback';
@@ -1025,49 +1062,59 @@ AI services will be restored soon. Feel free to explore all the features!`;
       : 'vision';
 
     // SAVE TO CONVERSATION HISTORY - Insert individual message rows
-    // Save user message
-    const { error: userMessageError } = await supabase
-      .from('rizz_conversations')
-      .insert({
-        id: crypto.randomUUID(),
-        user_id: userId || 'nick',
-        conversation_id: conversationId,
-        role: 'user',
-        content: message,
-        image_url: image?.url, // PERSISTENT URL from Supabase
-        video_url: video?.url, // PERSISTENT URL from Supabase
-        created_at: new Date().toISOString()
+    let userMessageError: any = null;
+    let gummieMessageError: any = null;
+
+    if (supabase) {
+      // Save user message
+      const userResult = await supabase
+        .from('rizz_conversations')
+        .insert({
+          id: crypto.randomUUID(),
+          user_id: userId || 'nick',
+          conversation_id: conversationId,
+          role: 'user',
+          content: message,
+          image_url: image?.url, // PERSISTENT URL from Supabase
+          video_url: video?.url, // PERSISTENT URL from Supabase
+          created_at: new Date().toISOString()
+        });
+
+      userMessageError = userResult.error;
+
+      if (userMessageError) {
+        console.error('❌ Failed to save user message:', userMessageError);
+      }
+
+      // Save Gummie response
+      console.log('💾 About to save RIZZ response:', {
+        conversationId,
+        content: reply.substring(0, 50) + '...'
       });
 
-    if (userMessageError) {
-      console.error('❌ Failed to save user message:', userMessageError);
-    }
+      const gummieResult = await supabase
+        .from('rizz_conversations')
+        .insert({
+          id: crypto.randomUUID(),
+          user_id: userId || 'nick',
+          conversation_id: conversationId,
+          role: 'assistant', // Save as 'assistant' to satisfy DB constraint
+          content: reply,
+          created_at: new Date().toISOString()
+        })
+        .select()
+        .single();
 
-    // Save Gummie response
-    console.log('💾 About to save RIZZ response:', {
-      conversationId,
-      content: reply.substring(0, 50) + '...'
-    });
+      console.log('💾 Save result:', { savedMessage: gummieResult.data, gummieMessageError: gummieResult.error });
+      gummieMessageError = gummieResult.error;
 
-    const { data: savedMessage, error: gummieMessageError } = await supabase
-      .from('rizz_conversations')
-      .insert({
-        id: crypto.randomUUID(),
-        user_id: userId || 'nick',
-        conversation_id: conversationId,
-        role: 'assistant', // Save as 'assistant' to satisfy DB constraint
-        content: reply,
-        created_at: new Date().toISOString()
-      })
-      .select()
-      .single();
-
-    console.log('💾 Save result:', { savedMessage, gummieMessageError });
-
-    if (gummieMessageError) {
-      console.error('❌ Failed to save gummie message:', gummieMessageError);
+      if (gummieMessageError) {
+        console.error('❌ Failed to save gummie message:', gummieMessageError);
+      } else {
+        console.log(`💾 Saved conversation [${conversationId}] - user + gummie messages saved`);
+      }
     } else {
-      console.log(`💾 Saved conversation [${conversationId}] - user + gummie messages saved`);
+      console.log('⚠️ Supabase not available - skipping conversation save');
     }
 
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━\n');

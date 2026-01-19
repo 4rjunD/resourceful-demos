@@ -1,9 +1,6 @@
 import { PersonaData } from '../../data/schemas/persona.schema';
 
 export default function Travel({ persona }: { persona: PersonaData }) {
-  console.log('Travel component rendering for:', persona.name);
-  console.log('Travel data:', persona.travel);
-
   if (!persona.travel || (!persona.travel.upcoming?.length && !persona.travel.events?.length)) {
     return (
       <div className="p-8">
@@ -19,14 +16,6 @@ export default function Travel({ persona }: { persona: PersonaData }) {
   return (
     <div className="p-8">
       <h1 className="text-4xl font-bold mb-4">Travel & Events</h1>
-
-      {/* DEBUG */}
-      <div className="bg-yellow-100 p-4 rounded mb-6 border-2 border-yellow-500">
-        <div className="font-bold">DEBUG INFO:</div>
-        <div>Persona Name: {persona.name}</div>
-        <div>Upcoming Trips: {persona.travel.upcoming?.length || 0}</div>
-        <div>Events: {persona.travel.events?.length || 0}</div>
-      </div>
 
       {persona.travel.upcoming && persona.travel.upcoming.length > 0 && (
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
