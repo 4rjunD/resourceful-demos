@@ -1,0 +1,244 @@
+{
+  "data_stores": [
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "supabase_table",
+      "name": "supabase.documents",
+      "node_id": "store_supabase_documents"
+    },
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "supabase_table",
+      "name": "supabase.rizz_conversations",
+      "node_id": "store_supabase_rizz_conversations"
+    }
+  ],
+  "edges": [
+    {
+      "label": "imports",
+      "source": "api_api_personas_personaId",
+      "target": "mod_lib_persona_system"
+    },
+    {
+      "label": "calls",
+      "source": "api_api_rizz",
+      "target": "ext_anthropic"
+    },
+    {
+      "label": "calls",
+      "source": "api_api_rizz",
+      "target": "ext_groq"
+    },
+    {
+      "label": "calls",
+      "source": "api_api_rizz",
+      "target": "ext_mistral"
+    },
+    {
+      "label": "calls",
+      "source": "api_api_rizz",
+      "target": "ext_openai"
+    },
+    {
+      "label": "calls",
+      "source": "api_api_rizz",
+      "target": "ext_supabase"
+    },
+    {
+      "label": "imports",
+      "source": "api_api_rizz",
+      "target": "mod_lib_database_helpers"
+    },
+    {
+      "label": "imports",
+      "source": "api_api_rizz",
+      "target": "mod_lib_gemini"
+    },
+    {
+      "label": "imports",
+      "source": "api_api_rizz",
+      "target": "mod_lib_gummie"
+    },
+    {
+      "label": "writes",
+      "source": "api_api_rizz",
+      "target": "store_supabase_documents"
+    },
+    {
+      "label": "writes",
+      "source": "api_api_rizz",
+      "target": "store_supabase_rizz_conversations"
+    },
+    {
+      "label": "imports",
+      "source": "page_demo_personaId",
+      "target": "mod_components_sections"
+    },
+    {
+      "label": "imports",
+      "source": "page_demo_personaId",
+      "target": "mod_lib_ConversationContext"
+    }
+  ],
+  "generated_at": "2026-05-28T01:47:18+00:00",
+  "integrations": [
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "llm",
+      "name": "OpenAI",
+      "node_id": "ext_openai"
+    },
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "llm",
+      "name": "Anthropic",
+      "node_id": "ext_anthropic"
+    },
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "llm",
+      "name": "Groq",
+      "node_id": "ext_groq"
+    },
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "llm",
+      "name": "Mistral",
+      "node_id": "ext_mistral"
+    },
+    {
+      "evidence": [
+        "app/api/rizz/route.ts"
+      ],
+      "kind": "db",
+      "name": "Supabase",
+      "node_id": "ext_supabase"
+    }
+  ],
+  "modules": [
+    {
+      "name": "lib/ConversationContext",
+      "node_id": "mod_lib_ConversationContext",
+      "path": "lib/ConversationContext.tsx",
+      "purpose": "Library file (ConversationContext)"
+    },
+    {
+      "name": "lib/database-helpers",
+      "node_id": "mod_lib_database_helpers",
+      "path": "lib/database-helpers.ts",
+      "purpose": "Database access layer"
+    },
+    {
+      "name": "lib/gemini",
+      "node_id": "mod_lib_gemini",
+      "path": "lib/gemini.ts",
+      "purpose": "Google Gemini LLM client"
+    },
+    {
+      "name": "lib/gummie",
+      "node_id": "mod_lib_gummie",
+      "path": "lib/gummie",
+      "purpose": "Gummie prompt assembly"
+    },
+    {
+      "name": "lib/loadKnowledge",
+      "node_id": "mod_lib_loadKnowledge",
+      "path": "lib/loadKnowledge.ts",
+      "purpose": "Knowledge base loader"
+    },
+    {
+      "name": "lib/loadPersona",
+      "node_id": "mod_lib_loadPersona",
+      "path": "lib/loadPersona.ts",
+      "purpose": "Persona loader and types"
+    },
+    {
+      "name": "lib/loadRizzContext",
+      "node_id": "mod_lib_loadRizzContext",
+      "path": "lib/loadRizzContext.ts",
+      "purpose": "Rizz context loader"
+    },
+    {
+      "name": "lib/persona-system",
+      "node_id": "mod_lib_persona_system",
+      "path": "lib/persona-system",
+      "purpose": "Persona loader and types"
+    },
+    {
+      "name": "components/sections",
+      "node_id": "mod_components_sections",
+      "path": "components/sections",
+      "purpose": "UI section components"
+    }
+  ],
+  "repo_root": "/private/tmp/resourceful-cockpit-arch/resourceful-cockpit",
+  "surfaces": [
+    {
+      "kind": "api_route",
+      "node_id": "api_api_knowledge_persona_personaId",
+      "route": "/api/knowledge/persona/[personaId]",
+      "source_path": "app/api/knowledge/persona/[personaId]/route.ts"
+    },
+    {
+      "kind": "api_route",
+      "node_id": "api_api_knowledge_shared",
+      "route": "/api/knowledge/shared",
+      "source_path": "app/api/knowledge/shared/route.ts"
+    },
+    {
+      "kind": "api_route",
+      "node_id": "api_api_personas_personaId",
+      "route": "/api/personas/[personaId]",
+      "source_path": "app/api/personas/[personaId]/route.ts"
+    },
+    {
+      "kind": "api_route",
+      "node_id": "api_api_rizz",
+      "route": "/api/rizz",
+      "source_path": "app/api/rizz/route.ts"
+    },
+    {
+      "kind": "page",
+      "node_id": "page_demo_personaId",
+      "route": "/demo/[personaId]",
+      "source_path": "app/demo/[personaId]/page.tsx"
+    },
+    {
+      "kind": "page",
+      "node_id": "page_demo",
+      "route": "/demo",
+      "source_path": "app/demo/page.tsx"
+    },
+    {
+      "kind": "page",
+      "node_id": "page_node",
+      "route": "/",
+      "source_path": "app/page.tsx"
+    }
+  ],
+  "unresolved": [
+    "Module `lib/ConversationContext` could not be classified beyond its name. Confirm what it does and whether it is built, MVP, or vision.",
+    "Integration `OpenAI` appears in only one file (`app/api/rizz/route.ts`). Confirm whether it is production wired or stub code.",
+    "Integration `Anthropic` appears in only one file (`app/api/rizz/route.ts`). Confirm whether it is production wired or stub code.",
+    "Integration `Groq` appears in only one file (`app/api/rizz/route.ts`). Confirm whether it is production wired or stub code.",
+    "Integration `Mistral` appears in only one file (`app/api/rizz/route.ts`). Confirm whether it is production wired or stub code.",
+    "Integration `Supabase` appears in only one file (`app/api/rizz/route.ts`). Confirm whether it is production wired or stub code.",
+    "Surface `/api/knowledge/persona/[personaId]` (app/api/knowledge/persona/[personaId]/route.ts) has no detected outbound calls. Confirm if it is a static page, a stub, or whether the script missed a dynamic import.",
+    "Surface `/api/knowledge/shared` (app/api/knowledge/shared/route.ts) has no detected outbound calls. Confirm if it is a static page, a stub, or whether the script missed a dynamic import.",
+    "Surface `/demo` (app/demo/page.tsx) has no detected outbound calls. Confirm if it is a static page, a stub, or whether the script missed a dynamic import.",
+    "Surface `/` (app/page.tsx) has no detected outbound calls. Confirm if it is a static page, a stub, or whether the script missed a dynamic import.",
+    "No worker or job runtime entry was detected. Confirm whether async processing happens in this repo or in a separate service."
+  ]
+}
